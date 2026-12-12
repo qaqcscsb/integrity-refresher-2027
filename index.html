@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrity Refresher 2027 · SEDC Consults</title>
+<meta name="claude:search" content="Online integrity refresher course for SEDC Consults staff. Staff enter their name and work email, watch three module videos on anti-bribery, business ethics and whistleblowing, answer five questions after each, and sign a declaration. Light page with module colour bands, like an e-learning player.">
+<style>
+  :root { color-scheme:light;  --navy:#0B477B; --ink:#14213D; --muted:#4A5568; --bg:#FAFAF7; --line:#E2DED6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif; line-height:1.5; }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  .bar { max-width:980px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .bar img { height:34px; }
+  .bar .who { font-size:14px; color:var(--muted); text-align:right; }
+  .steps { max-width:980px; margin:0 auto; padding:0 20px 14px; display:flex; gap:8px; }
+  .step { flex:1; height:6px; border-radius:3px; background:#E6E2DA; }
+  .step.done { background:#3B6D11; }
+  .step.now { background:var(--navy); }
+  main { max-width:980px; margin:0 auto; padding:24px 20px 60px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-bottom:20px; }
+  .card .head { padding:14px 22px; color:#fff; font-weight:600; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .card .body { padding:22px; }
+  h1 { font-size:30px; margin:0 0 8px; }
+  h2 { font-size:22px; margin:0 0 10px; }
+  p { margin:0 0 12px; }
+  .muted { color:var(--muted); }
+  label { display:block; font-weight:600; font-size:15px; margin:14px 0 6px; }
+  input[type=text], input[type=email] { width:100%; padding:12px 14px; font-size:16px; border:1px solid #C9C3B8; border-radius:8px; }
+  .err { color:#A32D2D; font-size:14px; min-height:20px; margin-top:6px; }
+  button { font:inherit; cursor:pointer; border-radius:8px; padding:11px 20px; border:1px solid #C9C3B8; background:#fff; color:var(--ink); font-weight:600; }
+  button.primary { background:var(--navy); border-color:var(--navy); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; gap:10px; justify-content:space-between; align-items:center; margin-top:16px; flex-wrap:wrap; }
+  video { width:100%; display:block; background:#000; aspect-ratio:16/9; }
+  .note { font-size:14px; color:var(--muted); padding:12px 22px; border-top:1px solid var(--line); }
+  .prog { height:6px; background:#EEE9E1; border-radius:3px; margin:6px 0 18px; }
+  .prog div { height:6px; border-radius:3px; }
+  .q { font-size:19px; font-weight:600; margin:0 0 14px; }
+  .opt { display:block; width:100%; text-align:left; padding:13px 16px; margin:0 0 10px; font-weight:500; border:1px solid #C9C3B8; background:#fff; }
+  .opt.sel { border-width:2px; padding:12px 15px; }
+  .res { list-style:none; padding:0; margin:12px 0 0; }
+  .res li { padding:10px 0; border-top:1px solid var(--line); font-size:15px; }
+  .ok { color:#27500A; font-weight:700; }
+  .no { color:#A32D2D; font-weight:700; }
+  .score { font-size:44px; font-weight:800; margin:4px 0; }
+  .pill { display:inline-block; padding:4px 12px; border-radius:999px; font-size:14px; font-weight:700; }
+  .mods { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:16px; }
+  .mod { border:1px solid var(--line); border-top:5px solid; border-radius:10px; padding:14px 16px; }
+  .mod b { display:block; }
+  .check { display:flex; gap:12px; align-items:flex-start; margin:14px 0; font-size:15px; }
+  .check input { width:22px; height:22px; margin-top:2px; flex:none; }
+  .hidden { display:none !important; }
+  footer { text-align:center; font-size:13px; color:var(--muted); padding:20px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><img src="assets/sedc-consults-logo.png" alt="SEDC Consults"><div class="who" id="who"></div></div>
+  <div class="steps" id="steps"></div>
+</header>
+<main id="app"></main>
+<footer>SEDC Consults Sdn Bhd · Integrity Refresher 2027 · Questions: integrity@sedc.my</footer>
+
+<script>
+const CONFIG = {
+  API_URL: "https://script.google.com/macros/s/AKfycbyfgFPwDdgMiiB3fGVZlAJ2E4Ha_fiZ9ZN0WGdoZf8bCvDSX2ECk8x4tjacrQM78Us7/exec",        // Apps Script web app URL
+  PASS_MARK: 4,
+  DEMO: false                  // preview only: marks in the browser, saves nothing
+};
+const DEMO_KEY = {};
+
+const MODULES = [
+  { n:1, title:"Anti-Bribery and Corruption", code:"SCSB-ABMS-P-02", color:"#8E1B2B", video:"videos/module-1.mp4",
+    qs:[
+      {id:"M1-1", q:"Which of these is an offence under the MACC Act 2009?", o:["Reporting a bribe","Declaring a gift","Making a false claim with a fake invoice","Returning a hamper"]},
+      {id:"M1-2", q:"A contractor in your tender sends you a RM300 hamper. What should you do?", o:["Keep it, it is below RM500","Return it politely","Share it with colleagues","Keep it if no one knows"]},
+      {id:"M1-3", q:"An official asks you to send his gift to his son instead. What do you do?", o:["Say no, it is against our policy","Send it to his son","Send it with a note","Give him cash instead"]},
+      {id:"M1-4", q:"An officer asks you for “duit kopi” to speed up your permit. What is this?", o:["A normal fee","A friendly gesture","A bribe, and it is not allowed","A tip, allowed if the amount is small"]},
+      {id:"M1-5", q:"Someone offers you a bribe. What should you do?", o:["Keep quiet","Tell your friends","Accept it first, report later","Tell Management or the Integrity Officer"]}
+    ]},
+  { n:2, title:"Code of Business Ethics", code:"SCSB-ABMS-P-03", color:"#1F6B57", video:"videos/module-2.mp4",
+    qs:[
+      {id:"M2-1", q:"Can you favour your friend’s company in a tender?", o:["Yes, if they are good","Yes, for small jobs","No, favouritism is not allowed","Yes, if your boss agrees"]},
+      {id:"M2-2", q:"Your brother holds shares for you in a company that supplies SCSB. Is this allowed?", o:["No, it is not allowed","Yes, the shares are in his name","Yes, if it is only a few shares","Yes, if you declare it later"]},
+      {id:"M2-3", q:"A colleague asks for your login password. What do you do?", o:["Share it","Share it just this once","Do not share it","Write it down for them"]},
+      {id:"M2-4", q:"A journalist calls you about a project. What do you do?", o:["Answer the questions","Refer them to CRC","Post an update online","Give a comment off the record"]},
+      {id:"M2-5", q:"You suspect money laundering. What do you do?", o:["Investigate it yourself","Ignore it","Confront the person","Report it through your Liaison Officer"]}
+    ]},
+  { n:3, title:"Whistleblowing", code:"SCSB-ABMS-P-04", color:"#A84A0A", video:"videos/module-3.mp4",
+    qs:[
+      {id:"M3-1", q:"Who can report wrongdoing under the Whistleblowing Policy?", o:["Only managers","Anyone: staff, Board members and the public","Only permanent staff","Only HR"]},
+      {id:"M3-2", q:"Which is NOT an official way to report?", o:["Email integrity@sedc.my","The SEDC online form","A WhatsApp message to your boss","Post to Group IRM, Menara SEDC"]},
+      {id:"M3-3", q:"Can you report corruption straight to MACC?", o:["Yes, you can","No, never","Only with the CEO’s approval","Only after an internal investigation"]},
+      {id:"M3-4", q:"You report in good faith, but it turns out to be wrong. What happens to you?", o:["You get disciplinary action","You are still protected","You pay the costs","You lose your job"]},
+      {id:"M3-5", q:"Why should you give your name when you report?", o:["So the company can protect you","So you can be blamed","It is just a formality","So you get a reward"]}
+    ]}
+];
+
+const KEY = "irf2027";
+let S = load();
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function nextModule(){ for (const m of MODULES) if (!(S.passed||{})[m.n]) return m; return null; }
+
+function renderSteps(){
+  const cur = S.name ? (nextModule()?.n || (S.declared ? 5 : 4)) : 0;
+  const labels = ["Start","Module 1","Module 2","Module 3","Declaration"];
+  $("#steps").innerHTML = labels.map((l,i)=>`<div class="step ${i<cur?'done':i===cur?'now':''}" title="${l}"></div>`).join("");
+  $("#who").innerHTML = S.name ? `${esc(S.name)}<br>${esc(S.email)}${S.company?`<br>${esc(S.company)}`:""}` : "";
+}
+
+function render(){
+  renderSteps();
+  if (!S.name) return startPage();
+  const m = nextModule();
+  if (m) return modulePage(m);
+  if (!S.declared) return declarationPage();
+  donePage();
+}
+
+function startPage(){
+  $("#app").innerHTML = `
+  <div class="card"><div class="head" style="background:var(--navy)">Integrity Refresher 2027</div><div class="body">
+    <h1>Welcome</h1>
+    <p class="muted">This refresher has three short modules: Anti-Bribery and Corruption, Code of Business Ethics, and Whistleblowing. Each module has a video of about 3 to 4 minutes, followed by 5 questions. You need 4 out of 5 to pass each module. It takes about 20 minutes in total.</p>
+    <label for="nm">Full name</label><input id="nm" type="text" autocomplete="name" placeholder="AS PER YOUR IC" style="text-transform:uppercase">
+    <label for="em">Email</label><input id="em" type="email" autocomplete="email" placeholder="Your certificates will be sent here">
+    <label for="co">Company</label><input id="co" type="text" autocomplete="organization" placeholder="e.g. SEDC Consults Sdn Bhd, or your company name">
+    <div class="err" id="er"></div>
+    <div class="row"><span class="muted" style="font-size:14px">Your progress is saved on this device.</span><button class="primary" id="go">Start</button></div>
+  </div></div>`;
+  $("#go").onclick = () => {
+    const nm = $("#nm").value.trim().replace(/\s+/g, " ").toUpperCase(), em = $("#em").value.trim().toLowerCase(), co = $("#co").value.trim().replace(/\s+/g, " ");
+    if (nm.length < 3) return $("#er").textContent = "Enter your full name.";
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)) return $("#er").textContent = "Enter a valid email address.";
+    if (co.length < 2) return $("#er").textContent = "Enter your company name.";
+    S = { name:nm, email:em, company:co, passed:{}, watched:{} }; save(); render(); scrollTo(0,0);
+  };
+  $("#nm").oninput = e => { const el = e.target, p = el.selectionStart; el.value = el.value.toUpperCase(); el.setSelectionRange(p, p); $("#er").textContent = ""; };
+  $("#em").oninput = $("#co").oninput = () => $("#er").textContent = "";
+}
+
+function modulePage(m){
+  const watched = (S.watched||{})[m.n];
+  $("#app").innerHTML = `
+  <div class="card"><div class="head" style="background:${m.color}"><span>Module ${m.n} · ${m.title}</span><span style="font-weight:500">${m.code}</span></div>
+    <video id="vid" src="${m.video}" poster="${m.video.replace('.mp4','.jpg')}" controls playsinline preload="metadata"></video>
+    <div class="note" id="vnote">${watched ? "You have watched this video. The questions are below." : "Watch the full video. The questions open when it ends."}</div>
+  </div>
+  <div id="quiz"></div>`;
+  const v = $("#vid"); let maxT = watched ? 1e9 : 0;
+  v.addEventListener("timeupdate", () => { if (v.currentTime > maxT && v.currentTime - maxT < 1.5) maxT = v.currentTime; });
+  v.addEventListener("seeking", () => { if (v.currentTime > maxT + 1) v.currentTime = maxT; });
+  v.addEventListener("ended", () => { S.watched = S.watched||{}; S.watched[m.n] = true; save(); $("#vnote").textContent = "Done. Answer the questions below."; quiz(m); $("#quiz").scrollIntoView({behavior:"smooth"}); });
+  if (watched) quiz(m);
+}
+
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function quiz(m){
+  const order = m.qs.map(q => ({...q, order: shuffle(q.o.map((t,i)=>i))}));
+  const ans = {}; let i = 0;
+  const draw = () => {
+    const q = order[i], last = i === order.length-1;
+    $("#quiz").innerHTML = `
+    <div class="card"><div class="head" style="background:${m.color}"><span>Module ${m.n} questions</span><span style="font-weight:500">Pass mark ${CONFIG.PASS_MARK}/5</span></div><div class="body">
+      <div class="muted" style="font-size:14px">Question ${i+1} of ${order.length}</div>
+      <div class="prog"><div style="width:${(i+1)/order.length*100}%;background:${m.color}"></div></div>
+      <p class="q">${esc(q.q)}</p>
+      ${q.order.map(k => `<button class="opt ${ans[q.id]===k?'sel':''}" data-k="${k}" style="${ans[q.id]===k?`border-color:${m.color}`:''}">${esc(q.o[k])}</button>`).join("")}
+      <div class="err" id="qe"></div>
+      <div class="row"><button id="back" ${i===0?'disabled':''}>Back</button><button class="primary" id="next" style="background:${m.color};border-color:${m.color}">${last?'Submit answers':'Next'}</button></div>
+    </div></div>`;
+    document.querySelectorAll(".opt").forEach(b => b.onclick = () => { ans[q.id] = +b.dataset.k; draw(); });
+    $("#back").onclick = () => { i--; draw(); };
+    $("#next").onclick = () => {
+      if (ans[q.id] === undefined) return $("#qe").textContent = "Choose an answer first.";
+      if (!last) { i++; return draw(); }
+      submit(m, ans);
+    };
+  };
+  draw();
+}
+
+async function submit(m, ans){
+  const btn = $("#next"); btn.disabled = true; btn.textContent = "Saving…";
+  const payload = { action:"attempt", name:S.name, email:S.email, company:S.company||"", module:m.n, answers:ans };
+  let r;
+  try {
+    if (CONFIG.DEMO) r = demoMark(payload);
+    else {
+      const res = await fetch(CONFIG.API_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+      r = await res.json();
+    }
+    if (!r.ok) throw new Error(r.error || "Not saved");
+  } catch(e) {
+    btn.disabled = false; btn.textContent = "Submit answers";
+    $("#qe").textContent = "Your answers could not be saved. Check your connection and try again.";
+    return;
+  }
+  results(m, ans, r);
+}
+
+function demoMark(p){
+  const res = {}; let score = 0;
+  for (const id in p.answers) { const ok = p.answers[id] === DEMO_KEY[id]; res[id] = ok; if (ok) score++; }
+  return { ok:true, score, total:5, passed: score >= CONFIG.PASS_MARK, results:res };
+}
+
+function results(m, ans, r){
+  if (r.passed) { S.passed = S.passed||{}; S.passed[m.n] = true; }
+  else { S.watched[m.n] = false; }
+  save(); renderSteps();
+  const next = nextModule();
+  $("#quiz").innerHTML = `
+  <div class="card"><div class="head" style="background:${m.color}">Module ${m.n} result</div><div class="body">
+    <div class="score">${r.score} / ${r.total}</div>
+    <span class="pill" style="background:${r.passed?'#EAF3DE':'#FCEBEB'};color:${r.passed?'#27500A':'#791F1F'}">${r.passed?'Passed':'Not passed yet'}</span>
+    <ul class="res">${m.qs.map((q,i)=>`<li><span class="${r.results[q.id]?'ok':'no'}">${r.results[q.id]?'✓ Correct':'✗ Incorrect'}</span> · ${i+1}. ${esc(q.q)}</li>`).join("")}</ul>
+    <p class="muted" style="margin-top:14px">${r.passed ? (next ? `Well done. Module ${next.n} is now open.` : "Well done. You have completed all three modules.") : `You need ${CONFIG.PASS_MARK} out of 5 to pass. Watch the video again, then retake the questions.`}</p>
+    <div class="row"><span></span><button class="primary" id="cont" style="background:${m.color};border-color:${m.color}">${r.passed ? (next ? `Go to Module ${next.n}` : "Continue") : "Watch again"}</button></div>
+  </div></div>`;
+  $("#cont").onclick = () => { render(); scrollTo(0,0); };
+  $("#quiz").scrollIntoView({behavior:"smooth"});
+}
+
+function declarationPage(){
+  $("#app").innerHTML = `
+  <div class="card"><div class="head" style="background:var(--navy)">Integrity declaration</div><div class="body">
+    <p>You have passed all three modules. To complete the refresher, please read and confirm the declaration below.</p>
+    <div class="check"><input type="checkbox" id="ag"><label for="ag" style="margin:0;font-weight:400">I confirm that I have completed the SEDC Consults Sdn Bhd Integrity Refresher 2027. I have read and understood the Anti-Bribery and Corruption Policy (SCSB-ABMS-P-02), the Code of Business Ethics (SCSB-ABMS-P-03) and the Whistleblowing Policy (SCSB-ABMS-P-04). I will comply with these policies and the MACC Act 2009, declare any gift, conflict of interest or relationship the policies require, and report any actual or suspected bribery or improper conduct through the proper channels. I understand that a breach may lead to disciplinary action, including dismissal, or termination of contract, and may be reported to the relevant authorities.</label></div>
+    <div class="err" id="de"></div>
+    <div class="row"><span></span><button class="primary" id="sg">Submit declaration</button></div>
+  </div></div>`;
+  $("#ag").onchange = () => $("#de").textContent = "";
+  $("#sg").onclick = async () => {
+    if (!$("#ag").checked) return $("#de").textContent = "Tick the box to confirm the declaration.";
+    const b = $("#sg"); b.disabled = true; b.textContent = "Saving and sending your certificates…";
+    try {
+      if (!CONFIG.DEMO) {
+        const res = await fetch(CONFIG.API_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body: JSON.stringify({ action:"declare", name:S.name, email:S.email, company:S.company||"" }) });
+        const r = await res.json(); if (!r.ok) throw new Error(r.error||"");
+        S.certs = r.certs || []; S.mailed = !!r.mailed;
+      } else { S.certs = ["Q-27-C01-0001","IR27-Q-0001"]; S.mailed = true; }
+      S.declared = new Date().toISOString(); save(); render(); scrollTo(0,0);
+    } catch(e) { b.disabled = false; b.textContent = "Submit declaration"; $("#de").textContent = "Could not save. Check your connection and try again."; }
+  };
+}
+
+function donePage(){
+  const d = new Date(S.declared).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+  $("#app").innerHTML = `
+  <div class="card"><div class="head" style="background:#3B6D11">Completed</div><div class="body">
+    <h1>Thank you, ${esc(S.name)}</h1>
+    <p class="muted">You completed the Integrity Refresher 2027 on ${d}. Your result has been recorded.</p>
+    <div class="mods">${MODULES.map(m=>`<div class="mod" style="border-top-color:${m.color}"><b>Module ${m.n}</b>${m.title}<br><span class="ok">✓ Passed</span></div>`).join("")}</div>
+    <div class="note" style="margin-top:16px;padding:14px 18px;border-radius:10px;background:#EEF4EA">${S.mailed
+      ? `Two certificates have been emailed to <b>${esc(S.email)}</b>: your <b>Certificate of Completion</b> (1 training hour) and your <b>Key Policy Acknowledgement Form 2027</b>. If you don't see them in a few minutes, check your spam or junk folder.`
+      : `Your completion has been recorded. Your certificates will be emailed to <b>${esc(S.email)}</b> shortly.`}</div>
+    ${CONFIG.DEMO ? emailPreview(d) : ""}
+    <p class="muted" style="margin-top:16px">Questions about the policies? Contact the Integrity Officer or email integrity@sedc.my.</p>
+  </div></div>`;
+}
+
+function emailPreview(d){
+  const c = S.certs || ["Q-27-C01-0001","IR27-Q-0001"];
+  return `<div style="margin-top:22px;border:1px solid #D9DEE5;border-radius:12px;overflow:hidden">
+    <div style="background:#F3F5F8;padding:10px 16px;font-size:13px;color:#5B6472">Preview of the email they receive (not sent from this preview)</div>
+    <div style="padding:16px 18px;font-size:14px;line-height:1.55">
+      <div><span class="muted">From:</span> QAQC Department, SEDC Consults Sdn. Bhd.</div>
+      <div><span class="muted">To:</span> ${esc(S.email)}</div>
+      <div><span class="muted">Cc:</span> ahmad.pcsb@sedc.my, shawn.pcsb@sedc.my</div>
+      <div style="margin-bottom:12px"><span class="muted">Subject:</span> <b>Integrity Refresher 2027 - your certificates</b></div>
+      <p style="margin:0 0 10px">Dear ${esc(S.name)},</p>
+      <p style="margin:0 0 10px">Thank you for completing the SEDC Consults Sdn. Bhd. Integrity Refresher 2027 on ${d}.</p>
+      <p style="margin:0 0 4px">Attached are your:</p>
+      <ol style="margin:0 0 10px;padding-left:22px"><li>Certificate of Completion (1 training hour) - ${esc(c[0])}</li><li>Key Policy Acknowledgement Form 2027 - ${esc(c[1])}</li></ol>
+      <p style="margin:0 0 10px">Please keep them for your records. For questions about the policies, contact integrity@sedc.my.</p>
+      <p style="margin:0 0 14px">QAQC Department<br>SEDC Consults Sdn. Bhd.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="samples/certificate-of-completion.pdf" target="_blank" style="border:1px solid #D9DEE5;border-radius:8px;padding:8px 12px;text-decoration:none;color:#14213D;font-size:13px">📄 ${esc(c[0])} Certificate of Completion.pdf</a>
+        <a href="samples/key-policy-acknowledgement.pdf" target="_blank" style="border:1px solid #D9DEE5;border-radius:8px;padding:8px 12px;text-decoration:none;color:#14213D;font-size:13px">📄 ${esc(c[1])} Key Policy Acknowledgement 2027.pdf</a>
+      </div>
+      <div class="muted" style="font-size:12px;margin-top:8px">The attachments here are samples. The real ones carry the person's own name, company and date.</div>
+    </div></div>`;
+}
+
+render();
+</script>
+</body>
+</html>
