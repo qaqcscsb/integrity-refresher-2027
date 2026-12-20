@@ -135,7 +135,7 @@ function startPage(){
   </div></div>`;
   $("#go").onclick = () => {
     const nm = $("#nm").value.trim().replace(/\s+/g, " ").toUpperCase(), em = $("#em").value.trim().toLowerCase(), co = $("#co").value.trim().replace(/\s+/g, " ");
-    if (nm.length < 3) return $("#er").textContent = "Enter your full name.";
+    if (nm.length < 3 || nm.split(" ").length < 2) return $("#er").textContent = "Enter your full name as per IC (at least two words), not a short name.";
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em)) return $("#er").textContent = "Enter a valid email address.";
     if (co.length < 2) return $("#er").textContent = "Enter your company name.";
     S = { name:nm, email:em, company:co, passed:{}, watched:{} }; save(); render(); scrollTo(0,0);
